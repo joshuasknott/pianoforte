@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pianoforte - Learn Any Song with an Interactive AI Piano Guide</title>
+    <meta name="description" content="Pianoforte is an interactive AI-powered piano learning application. Learn any song with real-time key highlighting, active AI tutor guidance, and low-latency synthesis.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Background Mesh Blobs -->
+    <div class="mesh-blob blob-blue"></div>
+    <div class="mesh-blob blob-purple"></div>
+    <div class="mesh-blob blob-pink"></div>
+    <div class="mesh-blob blob-teal"></div>
+
+    <!-- Transparent Sticky Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <img src="assets/logo.png" alt="Pianoforte Logo" class="brand-logo" id="logo-header">
+                <svg class="brand-name-svg" viewBox="0 0 160 40" width="160" height="40" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8B5CF6" />
+                            <stop offset="50%" stop-color="#1A73E8" />
+                            <stop offset="100%" stop-color="#8B5CF6" />
+                            <animate attributeName="x1" from="0%" to="100%" dur="4s" repeatCount="indefinite" />
+                            <animate attributeName="x2" from="100%" to="200%" dur="4s" repeatCount="indefinite" />
+                        </linearGradient>
+                    </defs>
+                    <text x="0" y="30" font-family="'Outfit', sans-serif" font-size="28" font-weight="800" fill="none" stroke="url(#header-grad)" stroke-width="1.0">Pianoforte</text>
+                </svg>
+            </div>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#synth">Interactive Synth</a>
+                <a href="#emulator">App Simulation</a>
+                <a href="#download" class="cta-button">Download App</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">V2.0 RELEASE</div>
+                <h1 class="hero-title">Learn any song.<br>Guided by <span class="gradient-text">Conversational AI</span>.</h1>
+                <p class="hero-subtitle">
+                    Say goodbye to confusing sheet music and boring video tutorials. Type in any song name, and our procedural AI arranger creates a tailored lesson. Play along with a responsive key guide that waits for your correct note!
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="primary-btn">Install on Android</a>
+                    <a href="#synth" class="secondary-btn">Try Interactive Web Synth</a>
+                </div>
+            </div>
+
+            <!-- CSS Phone Emulator Mockup -->
+            <div class="hero-mockup" id="emulator">
+                <div class="phone-frame">
+                    <div class="phone-camera"></div>
+                    <div class="phone-screen">
+                        <!-- Simulated Screen 1: Dashboard -->
+                        <div class="sim-screen active" id="screen-dashboard">
+                             <div class="sim-header">
+                                 <img src="assets/logo.png" alt="Pianoforte Logo" class="sim-logo">
+                                 <svg class="sim-brand-svg" viewBox="0 0 160 40" width="160" height="40" xmlns="http://www.w3.org/2000/svg">
+                                     <defs>
+                                         <linearGradient id="sim-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                             <stop offset="0%" stop-color="#8B5CF6" />
+                                             <stop offset="50%" stop-color="#1A73E8" />
+                                             <stop offset="100%" stop-color="#8B5CF6" />
+                                             <animate attributeName="x1" from="0%" to="100%" dur="4s" repeatCount="indefinite" />
+                                             <animate attributeName="x2" from="100%" to="200%" dur="4s" repeatCount="indefinite" />
+                                         </linearGradient>
+                                     </defs>
+                                     <text x="50%" y="28" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="24" font-weight="800" fill="none" stroke="url(#sim-grad)" stroke-width="1.0">Pianoforte</text>
+                                 </svg>
+                                 <p class="sim-subtitle">Learn your favorite songs interactively with an AI piano guide.</p>
+                             </div>
+                            <div class="sim-search-bar">
+                                <span class="search-icon">🔍</span>
+                                <span class="search-placeholder">Type any song name (e.g. Let It Be)...</span>
+                                <span class="play-arrow">▶</span>
+                            </div>
+                            <div class="sim-section-label">Recommended Lessons</div>
+                            <div class="sim-grid">
+                                <div class="sim-card card-glow-purple">
+                                    <div class="card-title">Für Elise</div>
+                                    <div class="card-artist">L. Beethoven</div>
+                                    <div class="card-desc">Delicate classical chromatic theme.</div>
+                                    <div class="card-footer">
+                                        <span class="difficulty-tag diff-med">Medium</span>
+                                        <span class="card-arrow">▶</span>
+                                    </div>
+                                </div>
+                                <div class="sim-card card-glow-blue">
+                                    <div class="card-title">River Flows in You</div>
+                                    <div class="card-artist">Yiruma</div>
+                                    <div class="card-desc">Soothing modern ambient melody.</div>
+                                    <div class="card-footer">
+                                        <span class="difficulty-tag diff-med">Medium</span>
+                                        <span class="card-arrow">▶</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Screen 2: Lesson Screen -->
+                        <div class="sim-screen" id="screen-lesson">
+                            <div class="sim-lesson-header">
+                                <div class="sim-back-btn">←</div>
+                                <div class="sim-lesson-info">
+                                    <div class="lesson-song">Für Elise</div>
+                                    <div class="lesson-meta">Ludwig van Beethoven • Key: A minor</div>
+                                </div>
+                            </div>
+                            <div class="sim-chips">
+                                <span class="sim-chip border-purple">Mode: Play</span>
+                                <span class="sim-chip border-blue">Hand: Right</span>
+                                <span class="sim-chip border-pink">Speed: 1.0x</span>
+                                <span class="sim-chip border-teal">Labels: C-Only</span>
+                            </div>
+                            <div class="sim-chat-area">
+                                <div class="sim-bubble sim-ai">
+                                    <div class="bubble-avatar">✦</div>
+                                    <div class="bubble-content">
+                                        I have highlighted the <strong>first note</strong> in sparkling blue-violet below. Tap the highlighted key to begin!
+                                    </div>
+                                </div>
+                                <div class="sim-bubble sim-user">
+                                    <div class="bubble-content">Can we practice it a bit slower?</div>
+                                    <div class="bubble-avatar-user">U</div>
+                                </div>
+                                <div class="sim-bubble sim-ai">
+                                    <div class="bubble-avatar">✦</div>
+                                    <div class="bubble-content">
+                                        Understood! I have slowed down the playback tempo to <strong>Slow (70%)</strong>. Let's try it at this relaxed pace!
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Simulated Sheet Music Staff -->
+                            <div class="sim-sheet-music">
+                                <div class="sim-staff-line"></div>
+                                <div class="sim-staff-line"></div>
+                                <div class="sim-staff-line"></div>
+                                <div class="sim-staff-line"></div>
+                                <div class="sim-staff-line"></div>
+                                <div class="sim-clef">𝄞</div>
+                                <div class="sim-notes-scroll">
+                                    <div class="sim-note passed" style="bottom: 23px; left: 45px;">E4</div>
+                                    <div class="sim-note passed" style="bottom: 20px; left: 70px;">D#4</div>
+                                    <div class="sim-note active" style="bottom: 23px; left: 95px;">E4</div>
+                                    <div class="sim-note" style="bottom: 20px; left: 120px;">D#4</div>
+                                    <div class="sim-note" style="bottom: 23px; left: 145px;">E4</div>
+                                    <div class="sim-note" style="bottom: 14px; left: 170px;">B3</div>
+                                    <div class="sim-note" style="bottom: 17px; left: 195px;">D4</div>
+                                    <div class="sim-note" style="bottom: 11px; left: 220px;">C4</div>
+                                </div>
+                            </div>
+
+                            <div class="sim-keyboard">
+                                <div class="sim-key-row">
+                                    <div class="sim-wkey">C4</div>
+                                    <div class="sim-wkey">D4</div>
+                                    <div class="sim-wkey">E4</div>
+                                    <div class="sim-wkey">F4</div>
+                                    <div class="sim-wkey">G4</div>
+                                    <div class="sim-wkey">A4</div>
+                                    <div class="sim-wkey">B4</div>
+                                    <div class="sim-wkey active-guide">C5</div>
+                                    <div class="sim-wkey">D5</div>
+                                </div>
+                                <div class="sim-bkey-row">
+                                    <div class="sim-bkey" style="left: 8.5%"></div>
+                                    <div class="sim-bkey" style="left: 19.5%"></div>
+                                    <div class="sim-bkey" style="left: 41.5%"></div>
+                                    <div class="sim-bkey" style="left: 52.5%"></div>
+                                    <div class="sim-bkey" style="left: 63.5%"></div>
+                                    <div class="sim-bkey" style="left: 85.5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="emulator-controls">
+                    <button class="emu-btn active" id="btn-show-dashboard">1. Search Hub</button>
+                    <button class="emu-btn" id="btn-show-lesson">2. AI Tutor Lesson</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key App Features Grid -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <h2 class="section-title">Why Learn with Pianoforte?</h2>
+            <p class="section-subtitle">We combined advanced procedural algorithms, low-latency audio synthesis, and conversational AI into a unified learning flow.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon bg-purple">💬</div>
+                    <h3>Conversational AI Tutor</h3>
+                    <p>Chat directly with your tutor about chord structure, harmony theory, or historical notes, and watch the virtual keyboard adapt dynamically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-blue">🎹</div>
+                    <h3>Interactive Guided Keys</h3>
+                    <p>No timers, no stress. In Guide Mode, the app waits for you to hit the correct note. It highlights the target key in sparkling blue-violet.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-pink">⚡</div>
+                    <h3>Low-Latency Sound Synth</h3>
+                    <p>A native sound wave engine written in pure Kotlin that responds with near-zero audio latency, delivering a realistic, rich resonating keyboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-teal">🪄</div>
+                    <h3>Procedural Song Arranger</h3>
+                    <p>Type in any song under the sun. Our custom arrangements deterministically construct melodic sequences and left-hand chord bridges in real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-orange">🕒</div>
+                    <h3>Multi-Tempo Play Simulation</h3>
+                    <p>Switch between <strong>Very Slow (50%)</strong>, <strong>Slow (70%)</strong>, <strong>Normal (100%)</strong>, or <strong>Performance (150%)</strong> to fit your current dexterity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon bg-green">🎼</div>
+                    <h3>Interactive Sheet Music</h3>
+                    <p>Toggle a scrolling horizontal musical staff in real-time. Follow authentic G-clefs, ledger lines, accidental sharps, and glowing notes synchronized to your play speed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Interactive Synthesizer Section -->
+    <section class="synth-section" id="synth">
+        <div class="section-container">
+            <h2 class="section-title">Try the <span class="gradient-text">Interactive Web Synthesizer</span></h2>
+            <p class="section-subtitle">Play the premium polyphonic synthesizer right inside your browser! Click the keys below or press letters on your computer keyboard.</p>
+            
+            <div class="keyboard-container">
+                <!-- Controls Row -->
+                <div class="synth-controls">
+                    <div class="keyboard-mode-selector">
+                        <span class="toggle-label">Labels Overlay</span>
+                        <label class="switch">
+                            <input type="checkbox" id="web-label-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="keyboard-legend">
+                        <span>⌨️ Play with computer keys: <strong>A to V</strong> (White), <strong>W to \</strong> (Black)</span>
+                    </div>
+                </div>
+
+                <!-- 15-Key White Board layout with overlapped Black keys -->
+                <div class="web-keyboard show-labels" id="web-piano">
+                    <!-- White Keys -->
+                    <div class="wkey" data-note="C4" data-key="a" data-midi="60"><span class="lbl">C4</span><span class="kbd">A</span></div>
+                    <div class="wkey" data-note="D4" data-key="s" data-midi="62"><span class="lbl">D4</span><span class="kbd">S</span></div>
+                    <div class="wkey" data-note="E4" data-key="d" data-midi="64"><span class="lbl">E4</span><span class="kbd">D</span></div>
+                    <div class="wkey" data-note="F4" data-key="f" data-midi="65"><span class="lbl">F4</span><span class="kbd">F</span></div>
+                    <div class="wkey" data-note="G4" data-key="g" data-midi="67"><span class="lbl">G4</span><span class="kbd">G</span></div>
+                    <div class="wkey" data-note="A4" data-key="h" data-midi="69"><span class="lbl">A4</span><span class="kbd">H</span></div>
+                    <div class="wkey" data-note="B4" data-key="j" data-midi="71"><span class="lbl">B4</span><span class="kbd">J</span></div>
+                    
+                    <div class="wkey" data-note="C5" data-key="k" data-midi="72"><span class="lbl">C5</span><span class="kbd">K</span></div>
+                    <div class="wkey" data-note="D5" data-key="l" data-midi="74"><span class="lbl">D5</span><span class="kbd">L</span></div>
+                    <div class="wkey" data-note="E5" data-key=";" data-midi="76"><span class="lbl">E5</span><span class="kbd">;</span></div>
+                    <div class="wkey" data-note="F5" data-key="'" data-midi="77"><span class="lbl">F5</span><span class="kbd">'</span></div>
+                    <div class="wkey" data-note="G5" data-key="z" data-midi="79"><span class="lbl">G5</span><span class="kbd">Z</span></div>
+                    <div class="wkey" data-note="A5" data-key="x" data-midi="81"><span class="lbl">A5</span><span class="kbd">X</span></div>
+                    <div class="wkey" data-note="B5" data-key="c" data-midi="83"><span class="lbl">B5</span><span class="kbd">C</span></div>
+                    <div class="wkey" data-note="C6" data-key="v" data-midi="84"><span class="lbl">C6</span><span class="kbd">V</span></div>
+
+                    <!-- Black Keys overlapped relative -->
+                    <div class="bkey-row">
+                        <div class="bkey" data-note="C#4" data-key="w" data-midi="61" style="left: 5.2%"><span class="lbl">C♯4</span><span class="kbd">W</span></div>
+                        <div class="bkey" data-note="D#4" data-key="e" data-midi="63" style="left: 12.0%"><span class="lbl">D♯4</span><span class="kbd">E</span></div>
+                        
+                        <div class="bkey" data-note="F#4" data-key="t" data-midi="66" style="left: 25.5%"><span class="lbl">F♯4</span><span class="kbd">T</span></div>
+                        <div class="bkey" data-note="G#4" data-key="y" data-midi="68" style="left: 32.2%"><span class="lbl">G♯4</span><span class="kbd">Y</span></div>
+                        <div class="bkey" data-note="A#4" data-key="u" data-midi="70" style="left: 38.9%"><span class="lbl">A♯4</span><span class="kbd">U</span></div>
+                        
+                        <div class="bkey" data-note="C#5" data-key="o" data-midi="73" style="left: 52.2%"><span class="lbl">C♯5</span><span class="kbd">O</span></div>
+                        <div class="bkey" data-note="D#5" data-key="p" data-midi="75" style="left: 59.0%"><span class="lbl">D♯5</span><span class="kbd">P</span></div>
+                        
+                        <div class="bkey" data-note="F#5" data-key="[" data-midi="78" style="left: 72.5%"><span class="lbl">F♯5</span><span class="kbd">[</span></div>
+                        <div class="bkey" data-note="G#5" data-key="]" data-midi="80" style="left: 79.2%"><span class="lbl">G♯5</span><span class="kbd">]</span></div>
+                        <div class="bkey" data-note="A#5" data-key="\" data-midi="82" style="left: 85.9%"><span class="lbl">A♯5</span><span class="kbd">\</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Block -->
+    <section class="download-section" id="download">
+        <div class="download-container">
+            <div class="download-card">
+                <img src="assets/logo.png" alt="Pianoforte Logo" class="download-logo">
+                <h2>Begin Your Musical Journey Today</h2>
+                <p>Download the fully interactive Pianoforte Android app for free. Practice anywhere, anytime, with the responsive guidance of your conversational AI tutor.</p>
+                <div class="download-actions">
+                    <a href="#" class="btn-download-primary">Download APK (v2.0)</a>
+                    <span class="download-meta">API Level 33+ Compatible • 14MB APK</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="brand-footer">
+                <img src="assets/logo.png" alt="Pianoforte Logo" class="footer-logo">
+                <svg class="footer-brand-svg" viewBox="0 0 160 40" width="160" height="40" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="footer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8B5CF6" />
+                            <stop offset="50%" stop-color="#1A73E8" />
+                            <stop offset="100%" stop-color="#8B5CF6" />
+                            <animate attributeName="x1" from="0%" to="100%" dur="4s" repeatCount="indefinite" />
+                            <animate attributeName="x2" from="100%" to="200%" dur="4s" repeatCount="indefinite" />
+                        </linearGradient>
+                    </defs>
+                    <text x="0" y="28" font-family="'Outfit', sans-serif" font-size="24" font-weight="800" fill="none" stroke="url(#footer-grad)" stroke-width="1.0">Pianoforte</text>
+                </svg>
+            </div>
+            <p class="footer-desc">Designed with Google AI Studio White Theme aesthetics and built for high-fidelity interactive training.</p>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Pianoforte Inc. All rights reserved.</span>
+                <span class="footer-tech">HTML5 Web Audio • Jetpack Compose Android</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Web App Script -->
+    <script src="app.js"></script>
+</body>
+</html>

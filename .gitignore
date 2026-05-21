@@ -1,0 +1,58 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Kotlin/Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Gradle
+.gradle/
+build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Navigation editor
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# Android Profiling
+*.hprof
+
+# NDK
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Keystore files (never commit these)
+*.jks
+*.keystore
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Logs
+*.log
+
+# Lint
+lint-results.xml
+lint-results_files/
