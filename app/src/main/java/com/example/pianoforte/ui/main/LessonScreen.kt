@@ -73,7 +73,6 @@ fun LessonScreen(
     // Initialize the polyphonic synthesizer safely with lifecycles
     val audioSynth = remember { AudioSynth() }
     DisposableEffect(Unit) {
-        audioSynth.start()
         onDispose {
             audioSynth.stop()
         }

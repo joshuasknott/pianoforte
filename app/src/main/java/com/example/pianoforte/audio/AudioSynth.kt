@@ -1,10 +1,11 @@
 package com.example.pianoforte.audio
 
+import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioTrack
 import android.util.Log
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.exp
 import kotlin.math.sin
 
@@ -21,19 +22,14 @@ class AudioSynth {
     @Volatile
     private var isRunning = false
 
-    // Represents an active sounding note
     private class ActiveNote(
         val frequency: Float,
-        var elapsedSamples: Long = 0,
+        val elapsedSamples: AtomicLong = AtomicLong(0),
         @Volatile var isReleased: Boolean = false,
         var releaseSamples: Long = 0
     )
 
     private val activeNotes = ConcurrentHashMap<Float, ActiveNote>()
-
-    init {
-        start()
-    }
 
     @Synchronized
     fun start() {
@@ -46,18 +42,21 @@ class AudioSynth {
             AudioFormat.ENCODING_PCM_16BIT
         )
 
-        // Make sure our buffer size is at least the min buffer size required
         val bufferSizeBytes = maxOf(minBufferSize, BUFFER_SIZE_SAMPLES * 2 * 2)
 
         try {
-            audioTrack = AudioTrack(
-                AudioManager.STREAM_MUSIC,
-                SAMPLE_RATE,
-                AudioFormat.CHANNEL_OUT_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                bufferSizeBytes,
-                AudioTrack.MODE_STREAM
-            )
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build()
+
+            val format = AudioFormat.Builder()
+                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                .setSampleRate(SAMPLE_RATE)
+                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                .build()
+
+            audioTrack = AudioTrack(attributes, format, bufferSizeBytes, AudioTrack.MODE_STREAM, 0)
             audioTrack?.play()
         } catch (e: Exception) {
             Log.e(TAG, "Failed to initialize AudioTrack", e)
@@ -82,8 +81,7 @@ class AudioSynth {
         try {
             audioTrack?.stop()
             audioTrack?.release()
-        } catch (e: Exception) {
-            // Ignore
+        } catch (_: Exception) {
         }
         audioTrack = null
         activeNotes.clear()
@@ -91,10 +89,9 @@ class AudioSynth {
     }
 
     fun playNote(frequency: Float) {
-        // If note is already playing, reset its elapsed time to start fresh (re-trigger)
         val note = activeNotes[frequency]
         if (note != null) {
-            note.elapsedSamples = 0
+            note.elapsedSamples.set(0)
             note.isReleased = false
         } else {
             activeNotes[frequency] = ActiveNote(frequency)
@@ -105,7 +102,7 @@ class AudioSynth {
         val note = activeNotes[frequency]
         if (note != null) {
             note.isReleased = true
-            note.releaseSamples = note.elapsedSamples
+            note.releaseSamples = note.elapsedSamples.get()
         }
     }
 
@@ -119,12 +116,11 @@ class AudioSynth {
 
         while (isRunning) {
             if (activeNotes.isEmpty()) {
-                // If silent, write zeroes to prevent pops and maintain audio clock, or just sleep briefly
                 sampleBuffer.fill(0)
                 audioTrack?.write(sampleBuffer, 0, sampleBuffer.size)
                 try {
                     Thread.sleep(10)
-                } catch (e: InterruptedException) {
+                } catch (_: InterruptedException) {
                     break
                 }
                 continue
@@ -133,35 +129,29 @@ class AudioSynth {
             for (i in 0 until BUFFER_SIZE_SAMPLES) {
                 var totalSample = 0.0
 
-                val iterator = activeNotes.values.iterator()
+                val iterator = activeNotes.entries.iterator()
                 while (iterator.hasNext()) {
-                    val note = iterator.next()
-                    val t = note.elapsedSamples.toDouble() / SAMPLE_RATE
+                    val (_, note) = iterator.next()
+                    val t = note.elapsedSamples.getAndIncrement().toDouble() / SAMPLE_RATE
 
-                    // Generate a wave with fundamental + odd/even harmonics for a warmer piano-like timbre
                     val f = note.frequency.toDouble()
                     val wave = sin(twopi * f * t) +
                             0.5 * sin(twopi * f * 2.0 * t) +
                             0.25 * sin(twopi * f * 3.0 * t) +
                             0.125 * sin(twopi * f * 4.0 * t)
 
-                    // Exponential decay envelope
                     val decayRate = if (note.isReleased) 8.0 else 2.5
                     val amplitude = exp(-decayRate * t)
 
                     totalSample += wave * amplitude
 
-                    note.elapsedSamples++
-
-                    // If note has decayed completely, clean it up
                     if (amplitude < 0.002 || t > 4.0) {
                         iterator.remove()
                     }
                 }
 
-                // Compress / Soft clamp to avoid clipping and keep inside Short.MAX_VALUE / MIN_VALUE range
                 totalSample = totalSample.coerceIn(-1.0, 1.0)
-                val volumeScalar = 0.4 // Prevent blasting user ears
+                val volumeScalar = 0.4
                 sampleBuffer[i] = (totalSample * Short.MAX_VALUE * volumeScalar).toInt().toShort()
             }
 
