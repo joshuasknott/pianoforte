@@ -1,5 +1,6 @@
 package com.example.pianoforte.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -44,7 +45,7 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun PianoforteTheme(
-    darkTheme: Boolean = false, // Set to false by default to trigger our gorgeous White Theme!
+    darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

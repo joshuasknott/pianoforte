@@ -60,7 +60,7 @@ object AIPianoTutor {
         val aiText: String
 
         // 1. Check if user is searching for a new song
-        if (lowerMsg.startsWith("learn ") || lowerMsg.startsWith("play ") && !lowerMsg.contains("mode") && !lowerMsg.contains("it")) {
+        if (lowerMsg.startsWith("learn ") || (lowerMsg.startsWith("play ") && !lowerMsg.contains("mode") && !lowerMsg.contains("it"))) {
             val songName = cleanMsg.substringAfter("learn ").substringAfter("play ")
             val newSong = MusicEngine.getArrangement(songName)
             song = newSong
