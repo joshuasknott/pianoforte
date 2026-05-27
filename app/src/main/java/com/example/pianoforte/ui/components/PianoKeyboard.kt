@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pianoforte.audio.AudioSynth
 import com.example.pianoforte.music.MusicEngine
+import com.example.pianoforte.theme.EmeraldCorrect
 
 // Represents a key's visual configuration
 data class KeyInfo(
@@ -196,33 +197,36 @@ fun WhitePianoKey(
     onPress: () -> Unit,
     onRelease: () -> Unit
 ) {
-    // Beautiful Gemini animation transitions
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val outlineColor = MaterialTheme.colorScheme.outline
+    val onSurfaceColor = MaterialTheme.colorScheme.onSurface
+    val surfaceVariantColor = MaterialTheme.colorScheme.surfaceVariant
+
     val elevation by animateDpAsState(
         targetValue = if (isPressed) 1.dp else 4.dp,
         animationSpec = tween(durationMillis = 80)
     )
 
-    // Glow theme: blue-purple gradient for guide, green-emerald for correct press, neutral shadow for unpressed
     val backgroundBrush = when {
         isPressed && isGuide -> Brush.verticalGradient(
-            colors = listOf(Color(0xFFFFFFFF), Color(0xFF10B981), Color(0xFF047857)) // Emerald correct
+            colors = listOf(Color(0xFFFFFFFF), EmeraldCorrect, Color(0xFF047857))
         )
         isPressed -> Brush.verticalGradient(
-            colors = listOf(Color(0xFFE5E7EB), Color(0xFF9CA3AF)) // Normal press
+            colors = listOf(surfaceVariantColor, MaterialTheme.colorScheme.outline)
         )
         isGuide -> Brush.verticalGradient(
-            colors = listOf(Color(0xFFFCFDFE), Color(0xFFD6E4FF), Color(0xFFA5C4FF)) // Blue-violet guide hint
+            colors = listOf(MaterialTheme.colorScheme.primaryContainer, primaryColor.copy(alpha = 0.3f))
         )
         else -> Brush.verticalGradient(
-            colors = listOf(Color(0xFFFFFFFF), Color(0xFFF9FAFB), Color(0xFFE5E7EB)) // Standard white key
+            colors = listOf(MaterialTheme.colorScheme.surface, surfaceVariantColor)
         )
     }
 
     val borderStrokeColor by animateColorAsState(
         targetValue = when {
-            isGuide -> Color(0xFF8AB4F8) // Glowing purple-blue border
-            isPressed -> Color(0xFF6B7280)
-            else -> Color(0xFFD1D5DB)
+            isGuide -> primaryColor
+            isPressed -> outlineColor
+            else -> surfaceVariantColor
         },
         animationSpec = tween(durationMillis = 100)
     )
@@ -249,18 +253,17 @@ fun WhitePianoKey(
             },
         contentAlignment = Alignment.BottomCenter
     ) {
-        // Show labels depending on noteLabelsMode
         val shouldShowLabel = when (noteLabelsMode) {
             "All" -> true
             "C-Only" -> key.noteName.startsWith("C")
-            else -> false // "None"
+            else -> false
         }
         if (shouldShowLabel) {
             Text(
                 text = key.noteName,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (isGuide) Color(0xFF2563EB) else Color(0xFF6B7280),
+                color = if (isGuide) primaryColor else onSurfaceColor.copy(alpha = 0.6f),
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
@@ -278,27 +281,32 @@ fun BlackPianoKey(
     onPress: () -> Unit,
     onRelease: () -> Unit
 ) {
-    // Beautiful Gemini animation transitions
+    val outlineColor = MaterialTheme.colorScheme.outline
+    val onSurfaceColor = MaterialTheme.colorScheme.onSurface
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    val primaryColor = MaterialTheme.colorScheme.primary
+
     val keyBrush = when {
         isPressed && isGuide -> Brush.verticalGradient(
-            colors = listOf(Color(0xFF1F2937), Color(0xFF10B981), Color(0xFF065F46)) // Emerald glow
+            colors = listOf(outlineColor, EmeraldCorrect, Color(0xFF065F46))
         )
         isPressed -> Brush.verticalGradient(
-            colors = listOf(Color(0xFF374151), Color(0xFF111827)) // Dark pressed
+            colors = listOf(MaterialTheme.colorScheme.surfaceVariant, outlineColor)
         )
         isGuide -> Brush.verticalGradient(
-            colors = listOf(Color(0xFF4C1D95), Color(0xFF7C3AED), Color(0xFF8B5CF6)) // Glowing purple guide
+            colors = listOf(secondaryColor, secondaryColor, primaryColor)
         )
         else -> Brush.verticalGradient(
-            colors = listOf(Color(0xFF2E2E33), Color(0xFF1A1A1E), Color(0xFF09090B)) // Solid dark black key
+            colors = listOf(outlineColor, surfaceColor.inverse(), Color.Black)
         )
     }
 
     val borderStrokeColor by animateColorAsState(
         targetValue = when {
-            isGuide -> Color(0xFFC77DFF) // Purple glow border
-            isPressed -> Color(0xFF6B7280)
-            else -> Color(0xFF000000)
+            isGuide -> secondaryColor
+            isPressed -> outlineColor
+            else -> Color.Black
         },
         animationSpec = tween(durationMillis = 100)
     )
@@ -323,17 +331,16 @@ fun BlackPianoKey(
             },
         contentAlignment = Alignment.BottomCenter
     ) {
-        // Show labels depending on noteLabelsMode
         val shouldShowLabel = when (noteLabelsMode) {
             "All" -> true
-            "C-Only" -> key.noteName.startsWith("C#") // Only show orientation on C# for orientation marker
-            else -> false // "None"
+            "C-Only" -> key.noteName.startsWith("C#")
+            else -> false
         }
         if (shouldShowLabel) {
             Text(
                 text = if (noteLabelsMode == "All") key.noteName else "♯",
                 fontSize = if (noteLabelsMode == "All") 6.sp else 8.sp,
-                color = if (isGuide) Color(0xFFE9D5FF) else Color(0xFF4B5563),
+                color = if (isGuide) secondaryColor else onSurfaceColor.copy(alpha = 0.5f),
                 modifier = Modifier.padding(bottom = 6.dp)
             )
         }

@@ -28,8 +28,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pianoforte.audio.AudioSynth
@@ -398,7 +402,7 @@ fun LessonScreen(
                     Icon(
                         imageVector = Icons.Default.Send,
                         contentDescription = "Send",
-                        tint = Color.White,
+                        tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -521,7 +525,7 @@ fun ChatBubble(message: ChatMessage) {
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text("✦", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("✦", color = MaterialTheme.colorScheme.onPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
 
             Spacer(modifier = Modifier.width(8.dp))
@@ -549,6 +553,9 @@ fun ChatBubble(message: ChatMessage) {
             }
         } else {
             // User bubble (AI Studio violet-blue gradient)
+            }
+        } else {
+            // User bubble (AI Studio violet-blue gradient)
             Box(
                 modifier = Modifier
                     .weight(0.8f, fill = false)
@@ -562,7 +569,7 @@ fun ChatBubble(message: ChatMessage) {
                 Text(
                     text = message.text,
                     fontSize = 13.sp,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     lineHeight = 18.sp
                 )
             }
@@ -584,10 +591,48 @@ fun ChatBubble(message: ChatMessage) {
     }
 }
 
-fun parseSimpleMarkdown(input: String): String {
-    return input
-        .replace("**", "")  // Remove bold tags for clean reading
-        .replace("*", "")   // Remove italics
-        .replace("`", "")   // Remove code marks
+fun parseSimpleMarkdown(input: String): AnnotatedString {
+    val boldStyle = SpanStyle(fontWeight = FontWeight.Bold)
+    val italicStyle = SpanStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
+
+    return buildAnnotatedString {
+        var remaining = input
+
+        while (remaining.isNotEmpty()) {
+            val boldStart = remaining.indexOf("**")
+            val italicStart = remaining.indexOf("*")
+
+            when {
+                boldStart != -1 && (italicStart == -1 || boldStart <= italicStart) -> {
+                    append(remaining.substring(0, boldStart))
+                    remaining = remaining.substring(boldStart + 2)
+                    val boldEnd = remaining.indexOf("**")
+                    if (boldEnd != -1) {
+                        withStyle(boldStyle) { append(remaining.substring(0, boldEnd)) }
+                        remaining = remaining.substring(boldEnd + 2)
+                    } else {
+                        append(remaining)
+                        break
+                    }
+                }
+                italicStart != -1 -> {
+                    append(remaining.substring(0, italicStart))
+                    remaining = remaining.substring(italicStart + 1)
+                    val italicEnd = remaining.indexOf("*")
+                    if (italicEnd != -1) {
+                        withStyle(italicStyle) { append(remaining.substring(0, italicEnd)) }
+                        remaining = remaining.substring(italicEnd + 1)
+                    } else {
+                        append(remaining)
+                        break
+                    }
+                }
+                else -> {
+                    append(remaining)
+                    break
+                }
+            }
+        }
+    }
 }
 
