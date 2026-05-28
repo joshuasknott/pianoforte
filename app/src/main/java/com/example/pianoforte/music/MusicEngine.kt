@@ -194,10 +194,7 @@ object MusicEngine {
             "G#3" to 5400L, "C#4" to 5600L, "E4" to 5800L,
             "G#3" to 6000L, "C#4" to 6200L, "D#4" to 6400L,
             "F#3" to 6600L, "C#4" to 6800L, "D#4" to 7000L
-        ).map { (n, t) ->
-            val noteName = if (n.endsWith("ER")) n.dropLast(2) else n
-            noteName to t
-        }
+        )
 
         // Left hand slow bass octaves
         val bass = listOf(

@@ -298,7 +298,7 @@ fun BlackPianoKey(
             colors = listOf(secondaryColor, secondaryColor, primaryColor)
         )
         else -> Brush.verticalGradient(
-            colors = listOf(outlineColor, surfaceColor.inverse(), Color.Black)
+            colors = listOf(outlineColor, Color(0xFF1C1C1E), Color.Black)
         )
     }
 

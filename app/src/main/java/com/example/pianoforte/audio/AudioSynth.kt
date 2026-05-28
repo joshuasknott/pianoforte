@@ -26,7 +26,7 @@ class AudioSynth {
         val frequency: Float,
         val elapsedSamples: AtomicLong = AtomicLong(0),
         @Volatile var isReleased: Boolean = false,
-        var releaseSamples: Long = 0
+        @Volatile var releaseSamples: Long = 0
     )
 
     private val activeNotes = ConcurrentHashMap<Float, ActiveNote>()
@@ -100,7 +100,7 @@ class AudioSynth {
 
     fun releaseNote(frequency: Float) {
         val note = activeNotes[frequency]
-        if (note != null) {
+        if (note != null && !note.isReleased) {
             note.isReleased = true
             note.releaseSamples = note.elapsedSamples.get()
         }
@@ -140,8 +140,16 @@ class AudioSynth {
                             0.25 * sin(twopi * f * 3.0 * t) +
                             0.125 * sin(twopi * f * 4.0 * t)
 
-                    val decayRate = if (note.isReleased) 8.0 else 2.5
-                    val amplitude = exp(-decayRate * t)
+                    val amplitude = if (note.isReleased) {
+                        val tRelease = note.releaseSamples.toDouble() / SAMPLE_RATE
+                        if (t < tRelease) {
+                            exp(-2.5 * t)
+                        } else {
+                            exp(-2.5 * tRelease) * exp(-8.0 * (t - tRelease))
+                        }
+                    } else {
+                        exp(-2.5 * t)
+                    }
 
                     totalSample += wave * amplitude
 

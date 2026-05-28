@@ -77,6 +77,7 @@ fun LessonScreen(
     // Initialize the polyphonic synthesizer safely with lifecycles
     val audioSynth = remember { AudioSynth() }
     DisposableEffect(Unit) {
+        audioSynth.start()
         onDispose {
             audioSynth.stop()
         }
@@ -550,9 +551,6 @@ fun ChatBubble(message: ChatMessage) {
                     color = MaterialTheme.colorScheme.onSurface,
                     lineHeight = 18.sp
                 )
-            }
-        } else {
-            // User bubble (AI Studio violet-blue gradient)
             }
         } else {
             // User bubble (AI Studio violet-blue gradient)
