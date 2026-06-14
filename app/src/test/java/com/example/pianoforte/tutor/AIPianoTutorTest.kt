@@ -160,4 +160,51 @@ class AIPianoTutorTest {
         val lastMsg = state.messages.last()
         assertTrue(lastMsg.text.contains("Spectacular Job"))
     }
+
+    @Test
+    fun onUserPlayNote_afterCompletion_isIgnored() {
+        var state = initialState.copy(currentNoteIndex = 0, isCompleted = true)
+        val notes = AIPianoTutor.getFilteredNotes(state)
+        val targetNote = notes[0]
+        val (newState, correct) = AIPianoTutor.onUserPlayNote(state, targetNote.midiNote)
+        assertFalse(correct)
+        assertEquals(0, newState.currentNoteIndex)
+    }
+
+    @Test
+    fun processUserMessage_chordExplanation_referencesSong() {
+        val result = AIPianoTutor.processUserMessage(initialState, "explain the chords")
+        val aiText = result.messages.last().text
+        assertTrue(aiText.contains("chord progression"))
+        assertTrue(aiText.contains("Für Elise"))
+    }
+
+    @Test
+    fun processUserMessage_keyExplanation_mentionsKey() {
+        val result = AIPianoTutor.processUserMessage(initialState, "what key are we in")
+        val aiText = result.messages.last().text
+        assertTrue(aiText.contains("A minor"))
+    }
+
+    @Test
+    fun processUserMessage_help_providesGuidance() {
+        val result = AIPianoTutor.processUserMessage(initialState, "help")
+        val aiText = result.messages.last().text
+        assertTrue(aiText.contains("AI Piano Tutor"))
+    }
+
+    @Test
+    fun processUserMessage_genericMessage_returnsConversationalReply() {
+        val result = AIPianoTutor.processUserMessage(initialState, "what is the weather")
+        val aiText = result.messages.last().text
+        assertTrue(aiText.contains("Für Elise"))
+    }
+
+    @Test
+    fun getFilteredNotes_bothHands_returnsAllNotes() {
+        val bothState = initialState.copy(practiceHand = "Both")
+        val notes = AIPianoTutor.getFilteredNotes(bothState)
+        val allNotes = initialState.song.sections.first().notes
+        assertEquals(allNotes.size, notes.size)
+    }
 }

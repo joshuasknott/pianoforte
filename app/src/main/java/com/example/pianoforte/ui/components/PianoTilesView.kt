@@ -50,7 +50,7 @@ fun PianoTilesView(
             .fillMaxWidth()
             .height(180.dp)
             .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-            .background(Color(0x0A000000))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val width = size.width
@@ -58,13 +58,11 @@ fun PianoTilesView(
             val hitLineY = height - 4.dp.toPx()
 
             // 1. Draw lane grid lines for white keys
-            val laneBrush = Brush.verticalGradient(
-                listOf(Color(0x05000000), Color(0x18000000))
-            )
+            val laneColor = Color(0x18000000)
             for (i in 0..15) {
                 val x = i * whiteKeyWidthPx
                 drawLine(
-                    brush = laneBrush,
+                    color = laneColor,
                     start = Offset(x, 0f),
                     end = Offset(x, height),
                     strokeWidth = 1.dp.toPx()

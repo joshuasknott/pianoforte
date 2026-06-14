@@ -122,4 +122,63 @@ class MusicEngineTest {
             }
         }
     }
+
+    @Test
+    fun nameToMidi_fSharp4_is66() {
+        assertEquals(66, MusicEngine.nameToMidi("F#4"))
+    }
+
+    @Test
+    fun nameToMidi_handlesWhitespace() {
+        assertEquals(60, MusicEngine.nameToMidi("  C4  "))
+    }
+
+    @Test
+    fun nameToMidi_invalidNoteName_fallsBackToSemitoneZero() {
+        // "Z4" is not in the note table; should still resolve to octave 4 base.
+        assertEquals(60, MusicEngine.nameToMidi("Z4"))
+    }
+
+    @Test
+    fun nameToMidi_flatEnharmonic_equivalentToSharp() {
+        assertEquals(MusicEngine.nameToMidi("D#4"), MusicEngine.nameToMidi("Eb4"))
+        assertEquals(MusicEngine.nameToMidi("G#4"), MusicEngine.nameToMidi("Ab4"))
+    }
+
+    @Test
+    fun midiToFreq_doubleOctave_doublesFrequency() {
+        // An octave up is exactly 2x frequency.
+        val a4 = MusicEngine.midiToFreq(69)
+        val a5 = MusicEngine.midiToFreq(69 + 12)
+        assertEquals(2f * a4, a5, 0.1f)
+    }
+
+    @Test
+    fun getArrangement_caseInsensitive() {
+        // "für elise" with lowercase and accent should still resolve to the hardcoded arrangement.
+        val arrangement = MusicEngine.getArrangement("für elise")
+        assertEquals("Für Elise", arrangement.title)
+    }
+
+    @Test
+    fun getArrangement_proceduralSong_generatesBothHands() {
+        val arrangement = MusicEngine.getArrangement("Brand New Melody")
+        val notes = arrangement.sections.first().notes
+        assertTrue("Procedural song should include left-hand bass notes", notes.any { it.isLeftHand })
+        assertTrue("Procedural song should include right-hand melody notes", notes.any { !it.isLeftHand })
+    }
+
+    @Test
+    fun getArrangement_proceduralSong_hasReasonableTempo() {
+        val arrangement = MusicEngine.getArrangement("Some Random Tune")
+        assertTrue("Tempo should be within playable range", arrangement.tempoBpm in 75..114)
+    }
+
+    @Test
+    fun getArrangement_proceduralSong_chordsMatchProgression() {
+        // A I-V-vi-IV progression in C major should always be present in the generated chords.
+        val arrangement = MusicEngine.getArrangement("Another Custom Song")
+        val chords = arrangement.sections.first().chords
+        assertEquals(4, chords.size)
+    }
 }

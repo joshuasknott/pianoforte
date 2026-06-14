@@ -432,11 +432,18 @@ fun LessonScreen(
                 else -> emptySet() // Free play
             }
 
-            // Keyboard octave offsets chosen based on standard note ranges in the song
-            val keyboardOctave = remember(tutorState.song) {
-                val allMelodyNotes = tutorState.song.sections.firstOrNull()?.notes?.filter { !it.isLeftHand } ?: emptyList()
-                val avgMidi = if (allMelodyNotes.isNotEmpty()) allMelodyNotes.map { it.midiNote }.average() else 60.0
-                if (avgMidi > 68.0) 4 else 3
+            // Keyboard octave offset chosen based on the range of notes being practiced in the
+            // current hand mode. Basing this on the filtered set (rather than only right-hand
+            // notes) ensures left-hand bass notes are reachable when practicing "Left" or "Both".
+            val keyboardOctave = remember(tutorState.song, tutorState.practiceHand) {
+                val notesToCover = AIPianoTutor.getFilteredNotes(tutorState)
+                val midis = notesToCover.map { it.midiNote }.ifEmpty { listOf(60) }
+                val avgMidi = midis.average()
+                // The keyboard spans C[startOctave] to C[startOctave+2] (MIDI 12*(oct+1) .. +24).
+                // Pick the start octave so the average note sits comfortably in the middle.
+                val idealStartMidi = avgMidi - 12.0
+                val idealOctave = (idealStartMidi / 12.0 - 1.0).toInt()
+                idealOctave.coerceIn(1, 5)
             }
 
             // 4.7. Piano Tiles view (animated falling notes, visible ONLY in Play simulation mode)

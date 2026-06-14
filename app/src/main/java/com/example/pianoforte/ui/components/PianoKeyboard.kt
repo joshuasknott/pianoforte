@@ -103,7 +103,7 @@ fun PianoKeyboard(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0x22000000), shape = RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(12.dp))
                 .border(1.dp, MaterialTheme.colorScheme.outline, shape = RoundedCornerShape(12.dp))
         ) {
             whiteKeys.forEach { key ->
@@ -298,7 +298,7 @@ fun BlackPianoKey(
             colors = listOf(secondaryColor, secondaryColor, primaryColor)
         )
         else -> Brush.verticalGradient(
-            colors = listOf(outlineColor, Color(0xFF1C1C1E), Color.Black)
+            colors = listOf(outlineColor, MaterialTheme.colorScheme.onSurface, Color.Black)
         )
     }
 

@@ -13,10 +13,9 @@ import com.example.pianoforte.theme.PianoforteTheme
 
 class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
-    val splashScreen = installSplashScreen()
+    // Install the splash screen before super.onCreate so the framework can theme the window.
+    installSplashScreen()
     super.onCreate(savedInstanceState)
-
-    splashScreen.setKeepOnScreenCondition { false }
 
     enableEdgeToEdge()
     setContent {
