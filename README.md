@@ -1,8 +1,8 @@
-# Pianoforte 🎹
+# ![Pianoforte — Android · Piano practice](.github/readme-cover.svg)
 
-Pianoforte is an interactive Android piano-learning app built with Jetpack Compose. It pairs a
-polyphonic on-device synthesizer with an AI-style piano tutor that guides you through classic
-pieces and procedurally generated arrangements.
+Pick a piece, follow the highlighted keys or listen to the arrangement play itself. Pianoforte is an Android app built with Jetpack Compose. Its on-device synthesizer plays several notes at once, and its tutor responds to the notes you play.
+
+[Features](#features) · [Building](#building) · [Testing](#testing) · [Architecture](#architecture)
 
 ## Features
 
